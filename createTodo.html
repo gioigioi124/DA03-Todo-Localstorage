@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Todo</title>
+  </head>
+  <body>
+    <a href="todo.html">Todo List</a>
+    <div>
+      <input
+        type="text"
+        name="todo"
+        id="todo"
+        placeholder="Job need to be done"
+      />
+      <button type="button" id="btnSubmit">Submit</button>
+    </div>
+    <!-- <script src="todo.js"></script> -->
+    <script>
+      const btnSubmit = document.getElementById("btnSubmit");
+      // gán sự kiện click cho btnSubmit
+      btnSubmit.addEventListener(`click`, () => {
+        const todoElement = document.getElementById("todo");
+        if (todoElement.value === "") return;
+
+        let todoList = {
+          id: new Date().getTime(),
+          name: todoElement.value,
+        };
+        // lấy giá trị chuỗi của todoList lưu trong LocalStorage
+        const localValue = localStorage.getItem("todoList");
+        // tạo mảng rỗng chứa các object hoặc chuyển dữ liệu có sẵn về mảng
+        const list = localValue ? JSON.parse(localValue) : [];
+        // thêm giá trị vào mảng
+        list.push(todoList);
+        localStorage.setItem("todoList", JSON.stringify(list));
+        alert("Lưu dữ liệu thành công");
+        window.location.href = "todo.html";
+      });
+    </script>
+  </body>
+</html>
